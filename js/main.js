@@ -4,6 +4,28 @@
 
 const FORMSPREE_URL = 'https://formspree.io/f/xeeweaeq';
 
+/* TODO CATALOGUE : coller ici le lien de partage du Google Drive de Sophie.
+   Tant qu'il est vide, les boutons « Voir le catalogue » affichent
+   « Catalogue bientôt disponible » et ne sont pas cliquables. */
+const CATALOGUE_URL = '';
+
+
+/* ────────────────────────────────────────────────────────────
+   0. BOUTONS CATALOGUE (lien Google Drive)
+──────────────────────────────────────────────────────────── */
+document.querySelectorAll('[data-catalogue]').forEach(link => {
+  if (CATALOGUE_URL) {
+    link.href = CATALOGUE_URL;
+  } else {
+    link.removeAttribute('href');
+    link.removeAttribute('target');
+    link.setAttribute('aria-disabled', 'true');
+    link.textContent = 'Catalogue bientôt disponible';
+    link.style.opacity = '0.5';
+    link.style.pointerEvents = 'none';
+  }
+});
+
 /* ────────────────────────────────────────────────────────────
    1. NAVBAR — transparent → fond crème + ombre au scroll
 ──────────────────────────────────────────────────────────── */

@@ -53,7 +53,7 @@
 
       <!-- Burger (mobile gauche) -->
       <button id="burger-btn" aria-label="Ouvrir le menu"
-              class="md:hidden flex flex-col gap-[5px] z-50 relative">
+              class="xl:hidden flex flex-col gap-[5px] z-50 relative">
         <span id="b1" class="block w-6 h-px bg-navy transition-all duration-300 origin-center"></span>
         <span id="b2" class="block w-4 h-px bg-navy transition-all duration-300 ml-auto"></span>
         <span id="b3" class="block w-6 h-px bg-navy transition-all duration-300 origin-center"></span>
@@ -67,15 +67,16 @@
              style="filter: drop-shadow(0 0 10px rgba(252,250,247,0.85)) drop-shadow(0 0 3px rgba(252,250,247,0.9));" />
       </a>
 
-      <!-- Liens desktop -->
-      <nav class="hidden md:flex items-center gap-10 ml-auto">
-        <a href="#accueil"
-           class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy/70 hover:text-gold transition-colors font-light">
-          Accueil
-        </a>
+      <!-- Liens desktop (à partir de 1280 px, sinon ils passent sous le logo centré ;
+           le logo sert de lien « Accueil ») -->
+      <nav class="hidden xl:flex items-center gap-10 ml-auto">
         <a href="#galerie"
            class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy/70 hover:text-gold transition-colors font-light">
           Galerie
+        </a>
+        <a href="#animation"
+           class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy/70 hover:text-gold transition-colors font-light">
+          Animation
         </a>
         <a href="#contact"
            class="font-montserrat text-[11px] tracking-[0.2em] uppercase border border-gold text-gold px-5 py-2.5 hover:bg-gold hover:text-white transition-all duration-300 font-light">
@@ -85,7 +86,7 @@
 
       <!-- CTA mobile -->
       <a href="#contact"
-         class="md:hidden font-montserrat text-[9px] tracking-[0.18em] uppercase border border-gold text-gold px-3 py-2 font-light">
+         class="xl:hidden font-montserrat text-[9px] tracking-[0.18em] uppercase border border-gold text-gold px-3 py-2 font-light">
         Devis
       </a>
     </div>
@@ -98,6 +99,7 @@
     <span class="gold-line"></span>
     <a href="#accueil" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Accueil</a>
     <a href="#galerie" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Galerie</a>
+    <a href="#animation" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Animation</a>
     <a href="#contact" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Contact</a>
     <span class="gold-line"></span>
     <p class="font-montserrat text-[9px] tracking-[0.3em] uppercase text-gold/70">
@@ -173,14 +175,20 @@
   <!-- ═══════════════════════════════════════════════════════════
        FONDATRICE
   ═══════════════════════════════════════════════════════════ -->
-  <section class="py-24 md:py-36 px-6 md:px-12 text-center bg-cream">
-    <div class="max-w-xl mx-auto">
+  <section class="py-24 md:py-36 px-6 md:px-12 bg-cream">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+    <div class="gallery-item aspect-[3/4] max-w-sm w-full mx-auto bg-sky/20">
+      <img src="photos/fondatrice/sophie-fondatrice-atelier-de-zazou.jpg"
+           alt="Sophie, fondatrice de L'atelier de zazou, à côté du panneau de l'atelier"
+           class="w-full h-full object-cover object-top" loading="lazy" />
+    </div>
+    <div class="max-w-xl mx-auto text-center">
       <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-5">
         Derrière l'atelier
       </p>
       <span class="gold-line"></span>
       <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy leading-snug mb-8">
-        Zénabe, créatrice<br>d'instants précieux.
+        Sophie, créatrice<br>d'instants précieux.
       </h2>
       <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/75 font-light mb-6">
         Chaque projet commence par une écoute attentive : comprendre votre histoire, votre intention, ce que vous souhaitez faire ressentir à vos invités. Vient ensuite la mise en scène, du premier ballon à l'installation le jour J, pensée dans les moindres détails pour créer un univers qui vous ressemble.
@@ -189,9 +197,10 @@
         Créativité, expérience et passion au service d'une décoration sur mesure et mémorable. Parce qu'avec un peu de magie, tout devient possible.
       </p>
       <p class="font-cormorant text-lg italic font-light text-gold mt-8">
-        Zénabe, fondatrice de L'atelier de zazou
+        Sophie, fondatrice de L'atelier de zazou
       </p>
       <span class="gold-line"></span>
+    </div>
     </div>
   </section>
 
@@ -208,7 +217,7 @@
         <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy">Ce que nous créons</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-8">
 
         <div class="group text-center">
           <div class="gallery-item mb-6 aspect-[3/4] bg-sky/20">
@@ -222,7 +231,7 @@
           </p>
         </div>
 
-        <div class="group text-center md:mt-14">
+        <div class="group text-center lg:mt-14">
           <div class="gallery-item mb-6 aspect-[3/4] bg-gold/10">
             <img src="photos/decor-anniversaire-princesse-sarah.jpeg"
                  alt="Décor anniversaire thème princesse" class="w-full h-full object-cover" />
@@ -246,7 +255,66 @@
           </p>
         </div>
 
+        <a href="#animation" class="group text-center lg:mt-14 block">
+          <div class="gallery-item mb-6 aspect-[3/4] bg-sky/20">
+            <img src="photos/animation/piscine-a-balles-structure-jeux.jpg"
+                 alt="Piscine à balles et structure de jeux installées par L'atelier de zazou" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="font-montserrat text-[8px] tracking-[0.35em] uppercase text-gold font-light mb-2">04</p>
+          <h3 class="font-cormorant text-2xl italic font-light text-navy mb-3">Animation</h3>
+          <p class="font-montserrat text-[11px] text-navy/70 leading-[1.9] font-light">
+            Piscine à balles, structure de jeux. Des espaces pensés pour que les enfants profitent aussi de la fête.
+          </p>
+        </a>
+
       </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ANIMATION
+       TODO TEXTE PROVISOIRE : rédigé uniquement à partir de la photo
+       (piscine à balles, structure, panneau de règles). À compléter
+       avec la liste réelle des animations, l'âge des enfants, la
+       durée, la zone d'intervention et les tarifs.
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="animation" class="py-24 md:py-36 px-6 md:px-12 bg-sky/15">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+
+      <div class="max-w-xl mx-auto text-center">
+        <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-5">
+          Animation
+        </p>
+        <span class="gold-line"></span>
+        <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy leading-snug mb-8">
+          La fête aussi<br>pour les petits.
+        </h2>
+        <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/75 font-light mb-6">
+          En plus de la décoration, L'atelier de zazou installe des espaces de jeux sur votre événement : piscine à balles et structure de jeux, assorties à l'univers de votre célébration.
+        </p>
+        <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/75 font-light">
+          Les règles d'utilisation sont affichées sur place et la présence d'un adulte est demandée, pour que chacun s'amuse en toute sécurité.
+        </p>
+        <span class="gold-line"></span>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-4">
+          <a href="#contact"
+             class="cta-link font-montserrat text-[11px] tracking-[0.22em] uppercase bg-navy text-cream px-9 py-4 hover:bg-gold transition-colors duration-300 font-light">
+            Demander une animation
+          </a>
+          <a href="#" data-catalogue target="_blank" rel="noopener"
+             class="font-montserrat text-[11px] tracking-[0.22em] uppercase border border-navy text-navy px-9 py-4 hover:bg-navy hover:text-cream transition-all duration-300 font-light">
+            Voir le catalogue
+          </a>
+        </div>
+      </div>
+
+      <div class="gallery-item aspect-[3/4] max-w-sm w-full mx-auto bg-sky/20 hidden md:block">
+        <img src="photos/animation/piscine-a-balles-structure-jeux.jpg"
+             alt="Piscine à balles blanche, structure de jeux et panneau des règles, installés par la Zazou Team"
+             class="w-full h-full object-cover" loading="lazy" />
+      </div>
+
     </div>
   </section>
 
@@ -304,10 +372,14 @@
 
       </div>
 
-      <div class="text-center mt-14">
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-14">
         <a href="#contact" data-target="offre"
            class="cta-link font-montserrat text-[11px] tracking-[0.22em] uppercase border border-navy text-navy px-12 py-4 hover:bg-navy hover:text-cream transition-all duration-300 font-light">
           Réserver votre événement
+        </a>
+        <a href="#" data-catalogue target="_blank" rel="noopener"
+           class="font-montserrat text-[11px] tracking-[0.22em] uppercase bg-navy text-cream px-12 py-4 hover:bg-gold transition-colors duration-300 font-light">
+          Voir le catalogue
         </a>
       </div>
     </div>
@@ -481,6 +553,7 @@
                 <option>Baptême</option>
                 <option>Événement d'entreprise</option>
                 <option>EVJF / EVG</option>
+                <option>Animation (piscine à balles, jeux)</option>
                 <option value="Autre">Autre</option>
               </select>
             </div>
@@ -551,6 +624,8 @@
         <a href="#accueil" class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-cream/40 hover:text-gold transition-colors font-light">Accueil</a>
         <span class="text-gold/20">·</span>
         <a href="#galerie" class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-cream/40 hover:text-gold transition-colors font-light">Galerie</a>
+        <span class="text-gold/20">·</span>
+        <a href="#animation" class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-cream/40 hover:text-gold transition-colors font-light">Animation</a>
         <span class="text-gold/20">·</span>
         <a href="#contact" class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-cream/40 hover:text-gold transition-colors font-light">Contact</a>
       </div>
