@@ -30,14 +30,18 @@ document.querySelectorAll('[data-catalogue]').forEach(link => {
    1. NAVBAR — transparent → fond crème + ombre au scroll
 ──────────────────────────────────────────────────────────── */
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
+function updateNavbar() {
   const scrolled = window.scrollY > 70;
-  navbar.classList.toggle('bg-cream/96',      scrolled);
-  navbar.classList.toggle('shadow-sm',         scrolled);
-  navbar.classList.toggle('backdrop-blur-sm',  scrolled);
+  navbar.classList.toggle('is-scrolled', scrolled);
   navbar.classList.toggle('py-3',  scrolled);
   navbar.classList.toggle('py-5', !scrolled);
-}, { passive: true });
+}
+window.addEventListener('scroll', updateNavbar, { passive: true });
+updateNavbar(); /* état correct si la page s'ouvre déjà défilée */
+
+/* Année du copyright à jour automatiquement */
+const anneeEl = document.getElementById('annee');
+if (anneeEl) anneeEl.textContent = new Date().getFullYear();
 
 
 /* ────────────────────────────────────────────────────────────
@@ -52,6 +56,7 @@ let menuOpen = false;
 
 function toggleMenu(force) {
   menuOpen = force !== undefined ? force : !menuOpen;
+  navbar.classList.toggle('menu-open', menuOpen);
   mobileMenu.classList.toggle('translate-x-full', !menuOpen);
   mobileMenu.classList.toggle('translate-x-0',     menuOpen);
   if (menuOpen) {

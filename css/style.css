@@ -24,12 +24,12 @@ body {
   outline: none;
   padding: 0.55rem 0;
   font-family: 'Montserrat', sans-serif;
-  font-weight: 300;
-  font-size: 0.8125rem;
+  font-weight: 400;
+  font-size: 0.9375rem;
   color: #002B49;
   transition: border-color 0.25s;
 }
-.input-line::placeholder { color: #002B49; opacity: 0.35; }
+.input-line::placeholder { color: #002B49; opacity: 0.55; }
 .input-line:focus        { border-bottom-color: #002B49; }
 
 /* ── Trait or décoratif ── */
@@ -44,6 +44,59 @@ body {
 /* ── Navbar — transition transparent → fond ── */
 #navbar {
   transition: padding 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Sur la photo du hero : léger voile en haut + liens clairs.
+   Après défilement (.is-scrolled) ou menu mobile ouvert (.menu-open) :
+   fond crème + liens bleu marine. */
+#navbar.is-scrolled {
+  background-color: rgba(252,250,247,0.97);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 3px rgba(0,20,40,0.08);
+}
+#navbar:not(.is-scrolled):not(.menu-open) {
+  background-image: linear-gradient(to bottom, rgba(0,20,40,0.5), rgba(0,20,40,0));
+}
+.nav-link {
+  color: #FCFAF7;
+  text-shadow: 0 1px 8px rgba(0,20,40,0.6);
+  transition: color 0.3s;
+}
+.nav-link:hover { color: #EBCF94; }
+.nav-cta {
+  border: 1px solid rgba(252,250,247,0.9);
+  color: #FCFAF7;
+  text-shadow: 0 1px 8px rgba(0,20,40,0.6);
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: #FCFAF7; color: #002B49; text-shadow: none; }
+.burger-line { background: #FCFAF7; }
+
+#navbar.is-scrolled .nav-link,
+#navbar.menu-open   .nav-link { color: #002B49; text-shadow: none; }
+#navbar.is-scrolled .nav-link:hover { color: #86672B; }
+#navbar.is-scrolled .nav-cta,
+#navbar.menu-open   .nav-cta { border-color: #86672B; color: #86672B; text-shadow: none; }
+#navbar.is-scrolled .nav-cta:hover { background: #86672B; color: #fff; }
+#navbar.is-scrolled .burger-line,
+#navbar.menu-open   .burger-line { background: #002B49; }
+
+/* Logo posé sur une plaque crème tant qu'on est sur la photo */
+.logo-plate {
+  background: rgba(252,250,247,0.88);
+  padding: 0.3rem 0.6rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,20,40,0.18);
+  transition: background 0.35s, box-shadow 0.35s;
+}
+@media (min-width: 768px) { .logo-plate { padding: 0.45rem 1.2rem; } }
+#navbar.is-scrolled .logo-plate,
+#navbar.menu-open   .logo-plate { background: transparent; box-shadow: none; }
+.logo-plate img { transition: width 0.35s ease; }
+/* Logo réduit une fois la page défilée, pour rester dans la barre */
+@media (min-width: 768px) {
+  #navbar.is-scrolled .logo-plate img { width: 13rem; }
 }
 
 /* ── Galerie — hover zoom doux ── */

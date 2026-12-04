@@ -19,6 +19,7 @@
           colors: {
             navy:  '#002B49',
             gold:  '#C5A059',
+            'gold-deep': '#86672B',
             sky:   '#A5C9CA',
             cream: '#FCFAF7',
           },
@@ -37,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
 
   <!-- ── Styles personnalisés ── -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2026-12-04c" />
 </head>
 
 <body class="bg-cream text-navy">
@@ -54,39 +55,44 @@
       <!-- Burger (mobile gauche) -->
       <button id="burger-btn" aria-label="Ouvrir le menu"
               class="xl:hidden flex flex-col gap-[5px] z-50 relative">
-        <span id="b1" class="block w-6 h-px bg-navy transition-all duration-300 origin-center"></span>
-        <span id="b2" class="block w-4 h-px bg-navy transition-all duration-300 ml-auto"></span>
-        <span id="b3" class="block w-6 h-px bg-navy transition-all duration-300 origin-center"></span>
+        <span id="b1" class="burger-line block w-6 h-px transition-all duration-300 origin-center"></span>
+        <span id="b2" class="burger-line block w-4 h-px transition-all duration-300 ml-auto"></span>
+        <span id="b3" class="burger-line block w-6 h-px transition-all duration-300 origin-center"></span>
       </button>
 
       <!-- Logo centré -->
       <a href="#accueil"
-         class="absolute left-1/2 -translate-x-1/2 text-center leading-none select-none">
+         class="logo-plate absolute left-1/2 -translate-x-1/2 text-center leading-none select-none">
         <img src="photos/logo.png" alt="L'atelier de Zazou · Événementiel, décoration, animation"
-             class="w-48 md:w-64 mx-auto"
-             style="filter: drop-shadow(0 0 10px rgba(252,250,247,0.85)) drop-shadow(0 0 3px rgba(252,250,247,0.9));" />
+             class="w-44 md:w-72 xl:w-80 mx-auto" />
       </a>
 
-      <!-- Liens desktop (à partir de 1280 px, sinon ils passent sous le logo centré ;
-           le logo sert de lien « Accueil ») -->
-      <nav class="hidden xl:flex items-center gap-10 ml-auto">
+      <!-- Liens desktop, répartis de part et d'autre du logo centré
+           (à partir de 1280 px ; le logo sert de lien « Accueil ») -->
+      <nav class="hidden xl:flex items-center gap-10">
         <a href="#galerie"
-           class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy/70 hover:text-gold transition-colors font-light">
+           class="nav-link font-montserrat text-[13px] tracking-[0.18em] uppercase font-normal">
           Galerie
         </a>
         <a href="#animation"
-           class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy/70 hover:text-gold transition-colors font-light">
+           class="nav-link font-montserrat text-[13px] tracking-[0.18em] uppercase font-normal">
           Animation
         </a>
+      </nav>
+      <nav class="hidden xl:flex items-center gap-10 ml-auto">
+        <a href="#accompagnement"
+           class="nav-link font-montserrat text-[13px] tracking-[0.18em] uppercase font-normal">
+          Accompagnement
+        </a>
         <a href="#contact"
-           class="font-montserrat text-[11px] tracking-[0.2em] uppercase border border-gold text-gold px-5 py-2.5 hover:bg-gold hover:text-white transition-all duration-300 font-light">
+           class="nav-cta font-montserrat text-[13px] tracking-[0.18em] uppercase px-5 py-2.5 font-normal">
           Nous contacter
         </a>
       </nav>
 
       <!-- CTA mobile -->
       <a href="#contact"
-         class="xl:hidden font-montserrat text-[9px] tracking-[0.18em] uppercase border border-gold text-gold px-3 py-2 font-light">
+         class="nav-cta xl:hidden font-montserrat text-[11px] tracking-[0.16em] uppercase px-3 py-2 font-normal">
         Devis
       </a>
     </div>
@@ -100,9 +106,10 @@
     <a href="#accueil" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Accueil</a>
     <a href="#galerie" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Galerie</a>
     <a href="#animation" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Animation</a>
+    <a href="#accompagnement" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Accompagnement</a>
     <a href="#contact" class="nav-close font-cormorant text-4xl italic font-light text-navy hover:text-gold transition-colors">Contact</a>
     <span class="gold-line"></span>
-    <p class="font-montserrat text-[9px] tracking-[0.3em] uppercase text-gold/70">
+    <p class="font-montserrat text-[10px] tracking-[0.3em] uppercase text-gold-deep">
       Créateurs d'émotions pour petits et grands
     </p>
   </div>
@@ -127,11 +134,11 @@
 
       <h1 class="font-cormorant text-[3.2rem] md:text-[5rem] font-light italic text-cream leading-[1.1] mb-6 anim-2" style="text-shadow: 0 2px 20px rgba(0,20,40,0.5), 0 1px 3px rgba(0,20,40,0.6);">
         Des instants<br>
-        <span class="not-italic font-normal" style="color:#C5A059">précieux</span>,
+        <span class="not-italic font-normal" style="color:#EBCF94; text-shadow: 0 2px 14px rgba(0,20,40,0.85), 0 1px 3px rgba(0,20,40,0.9);">précieux</span>,
         magnifiés.
       </h1>
 
-      <p class="font-montserrat text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-cream/90 font-light mb-12 anim-3" style="text-shadow: 0 1px 10px rgba(0,20,40,0.6);">
+      <p class="font-montserrat text-[11px] md:text-[13px] tracking-[0.28em] uppercase text-cream font-normal mb-12 anim-3" style="text-shadow: 0 1px 10px rgba(0,20,40,0.6);">
         Événementiel &nbsp;·&nbsp; Décoration &nbsp;·&nbsp; Animation
       </p>
 
@@ -143,7 +150,7 @@
       </div>
 
       <div class="mt-20 flex flex-col items-center gap-2 opacity-60 scroll-arrow text-cream">
-        <span class="font-montserrat text-[8px] tracking-[0.32em] uppercase" style="text-shadow: 0 1px 8px rgba(0,20,40,0.6);">Découvrir</span>
+        <span class="font-montserrat text-[10px] tracking-[0.32em] uppercase" style="text-shadow: 0 1px 8px rgba(0,20,40,0.6);">Découvrir</span>
         <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
           <path d="M7 1v14M1 9l6 8 6-8" stroke="#FCFAF7" stroke-width="1" stroke-linecap="round"/>
         </svg>
@@ -157,14 +164,14 @@
   ═══════════════════════════════════════════════════════════ -->
   <section class="py-24 md:py-36 px-6 md:px-12 text-center bg-cream">
     <div class="max-w-xl mx-auto">
-      <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-5">
+      <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.32em] uppercase text-gold-deep font-normal mb-5">
         Notre philosophie
       </p>
       <span class="gold-line"></span>
       <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy leading-snug mb-8">
         Chaque célébration mérite<br>d'être unique.
       </h2>
-      <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/75 font-light">
+      <p class="font-montserrat text-[13px] md:text-[16px] leading-[2] text-navy/75 font-light">
         L'atelier de zazou crée des décors sur mesure en ballons et en fleurs pour vos événements privés et professionnels. Mariage, anniversaire, baptême, baby shower ou soirée d'entreprise : chaque création est pensée pour vous ressembler.
       </p>
       <span class="gold-line"></span>
@@ -183,20 +190,20 @@
            class="w-full h-full object-cover object-top" loading="lazy" />
     </div>
     <div class="max-w-xl mx-auto text-center">
-      <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-5">
+      <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.32em] uppercase text-gold-deep font-normal mb-5">
         Derrière l'atelier
       </p>
       <span class="gold-line"></span>
       <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy leading-snug mb-8">
         Sophie, créatrice<br>d'instants précieux.
       </h2>
-      <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/75 font-light mb-6">
+      <p class="font-montserrat text-[13px] md:text-[16px] leading-[2] text-navy/75 font-light mb-6">
         Chaque projet commence par une écoute attentive : comprendre votre histoire, votre intention, ce que vous souhaitez faire ressentir à vos invités. Vient ensuite la mise en scène, du premier ballon à l'installation le jour J, pensée dans les moindres détails pour créer un univers qui vous ressemble.
       </p>
-      <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/75 font-light">
+      <p class="font-montserrat text-[13px] md:text-[16px] leading-[2] text-navy/75 font-light">
         Créativité, expérience et passion au service d'une décoration sur mesure et mémorable. Parce qu'avec un peu de magie, tout devient possible.
       </p>
-      <p class="font-cormorant text-lg italic font-light text-gold mt-8">
+      <p class="font-cormorant text-xl italic font-normal text-gold-deep mt-8">
         Sophie, fondatrice de L'atelier de zazou
       </p>
       <span class="gold-line"></span>
@@ -211,7 +218,7 @@
   <section class="py-16 md:py-28 px-6 md:px-12 bg-[#F5F0EA]">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-16 md:mb-20">
-        <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-4">
+        <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.32em] uppercase text-gold-deep font-normal mb-4">
           Nos prestations
         </p>
         <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy">Ce que nous créons</h2>
@@ -224,9 +231,9 @@
             <img src="photos/table-mariage-fleurs.jpeg"
                  alt="Centre de table fleuri pour un mariage" class="w-full h-full object-cover" />
           </div>
-          <p class="font-montserrat text-[8px] tracking-[0.35em] uppercase text-gold font-light mb-2">01</p>
+          <p class="font-montserrat text-[11px] tracking-[0.3em] uppercase text-gold-deep font-normal mb-2">01</p>
           <h3 class="font-cormorant text-2xl italic font-light text-navy mb-3">Mariages</h3>
-          <p class="font-montserrat text-[11px] text-navy/70 leading-[1.9] font-light">
+          <p class="font-montserrat text-[12px] md:text-[14px] text-navy/75 leading-[1.9] font-light">
             Arche de ballons, table fleurie, mise en scène complète. Votre Jour J, sublimé.
           </p>
         </div>
@@ -236,9 +243,9 @@
             <img src="photos/decor-anniversaire-princesse-sarah.jpeg"
                  alt="Décor anniversaire thème princesse" class="w-full h-full object-cover" />
           </div>
-          <p class="font-montserrat text-[8px] tracking-[0.35em] uppercase text-gold font-light mb-2">02</p>
+          <p class="font-montserrat text-[11px] tracking-[0.3em] uppercase text-gold-deep font-normal mb-2">02</p>
           <h3 class="font-cormorant text-2xl italic font-light text-navy mb-3">Anniversaires</h3>
-          <p class="font-montserrat text-[11px] text-navy/70 leading-[1.9] font-light">
+          <p class="font-montserrat text-[12px] md:text-[14px] text-navy/75 leading-[1.9] font-light">
             Anniversaire, baby shower, baptême, gender reveal. Des décorations sur mesure pour tous les âges.
           </p>
         </div>
@@ -248,9 +255,9 @@
             <img src="photos/presentoir-blanche-neige.jpeg"
                  alt="Présentoir de décoration événementielle" class="w-full h-full object-cover" />
           </div>
-          <p class="font-montserrat text-[8px] tracking-[0.35em] uppercase text-gold font-light mb-2">03</p>
+          <p class="font-montserrat text-[11px] tracking-[0.3em] uppercase text-gold-deep font-normal mb-2">03</p>
           <h3 class="font-cormorant text-2xl italic font-light text-navy mb-3">Événements pro</h3>
-          <p class="font-montserrat text-[11px] text-navy/70 leading-[1.9] font-light">
+          <p class="font-montserrat text-[12px] md:text-[14px] text-navy/75 leading-[1.9] font-light">
             Inauguration, soirée d'entreprise, lancement de produit. Un décor à votre image.
           </p>
         </div>
@@ -258,12 +265,12 @@
         <a href="#animation" class="group text-center lg:mt-14 block">
           <div class="gallery-item mb-6 aspect-[3/4] bg-sky/20">
             <img src="photos/animation/piscine-a-balles-structure-jeux.jpg"
-                 alt="Piscine à balles et structure de jeux installées par L'atelier de zazou" class="w-full h-full object-cover" loading="lazy" />
+                 alt="La Zazou Team prépare un espace d'animation pour un événement" class="w-full h-full object-cover" loading="lazy" />
           </div>
-          <p class="font-montserrat text-[8px] tracking-[0.35em] uppercase text-gold font-light mb-2">04</p>
+          <p class="font-montserrat text-[11px] tracking-[0.3em] uppercase text-gold-deep font-normal mb-2">04</p>
           <h3 class="font-cormorant text-2xl italic font-light text-navy mb-3">Animation</h3>
-          <p class="font-montserrat text-[11px] text-navy/70 leading-[1.9] font-light">
-            Piscine à balles, structure de jeux. Des espaces pensés pour que les enfants profitent aussi de la fête.
+          <p class="font-montserrat text-[12px] md:text-[14px] text-navy/75 leading-[1.9] font-light">
+            Ateliers créatifs, douceurs gourmandes, animations personnalisées. Des instants de partage pour petits et grands.
           </p>
         </a>
 
@@ -273,31 +280,58 @@
 
 
   <!-- ═══════════════════════════════════════════════════════════
-       ANIMATION
-       TODO TEXTE PROVISOIRE : rédigé uniquement à partir de la photo
-       (piscine à balles, structure, panneau de règles). À compléter
-       avec la liste réelle des animations, l'âge des enfants, la
-       durée, la zone d'intervention et les tarifs.
+       ANIMATION (texte de Sophie, condensé)
   ═══════════════════════════════════════════════════════════ -->
   <section id="animation" class="py-24 md:py-36 px-6 md:px-12 bg-sky/15">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+    <div class="max-w-5xl mx-auto">
 
-      <div class="max-w-xl mx-auto text-center">
-        <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-5">
+      <div class="max-w-2xl mx-auto text-center mb-14 md:mb-20">
+        <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.32em] uppercase text-gold-deep font-normal mb-5">
           Animation
         </p>
-        <span class="gold-line"></span>
-        <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy leading-snug mb-8">
-          La fête aussi<br>pour les petits.
+        <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy leading-snug mb-4">
+          Nos animations
         </h2>
-        <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/75 font-light mb-6">
-          En plus de la décoration, L'atelier de zazou installe des espaces de jeux sur votre événement : piscine à balles et structure de jeux, assorties à l'univers de votre célébration.
-        </p>
-        <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/75 font-light">
-          Les règles d'utilisation sont affichées sur place et la présence d'un adulte est demandée, pour que chacun s'amuse en toute sécurité.
+        <p class="font-cormorant text-xl md:text-2xl italic font-normal text-gold-deep mb-2">
+          Des instants de créativité, de gourmandise et de partage.
         </p>
         <span class="gold-line"></span>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-4">
+        <p class="font-montserrat text-[13px] md:text-[16px] leading-[2] text-navy/75 font-light">
+          Parce qu'un événement est aussi fait pour s'amuser, s'émerveiller et créer de beaux souvenirs, L'atelier de zazou imagine des animations ludiques, créatives et gourmandes, adaptées à votre événement et à vos invités. Petits et grands participent, découvrent, créent et repartent avec de jolis souvenirs.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+        <div class="text-center border-t border-gold/40 pt-8">
+          <p class="font-cormorant text-4xl font-light text-gold mb-3">01</p>
+          <h3 class="font-cormorant text-2xl italic font-light text-navy mb-3">Les ateliers créatifs</h3>
+          <p class="font-montserrat text-[13px] md:text-[14px] text-navy/75 leading-[1.9] font-light">
+            Des moments participatifs où chacun laisse parler son imagination et repart avec sa propre création.
+          </p>
+        </div>
+        <div class="text-center border-t border-gold/40 pt-8">
+          <p class="font-cormorant text-4xl font-light text-gold mb-3">02</p>
+          <h3 class="font-cormorant text-2xl italic font-light text-navy mb-3">Les animations gourmandes</h3>
+          <p class="font-montserrat text-[13px] md:text-[14px] text-navy/75 leading-[1.9] font-light">
+            Barbe à papa, candy bar et petites douceurs pour ajouter une touche sucrée et festive à vos événements.
+          </p>
+        </div>
+        <div class="text-center border-t border-gold/40 pt-8">
+          <p class="font-cormorant text-4xl font-light text-gold mb-3">03</p>
+          <h3 class="font-cormorant text-2xl italic font-light text-navy mb-3">Les animations personnalisées</h3>
+          <p class="font-montserrat text-[13px] md:text-[14px] text-navy/75 leading-[1.9] font-light">
+            Des expériences originales, comme la création de porte-clés personnalisés, pour offrir à vos invités un souvenir unique.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-16 md:mt-20">
+        <span class="gold-line"></span>
+        <p class="font-cormorant text-2xl md:text-3xl italic font-light text-navy leading-snug max-w-2xl mx-auto">
+          « Des animations qui éveillent la créativité, régalent les papilles et font pétiller les souvenirs. »
+        </p>
+        <span class="gold-line"></span>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
           <a href="#contact"
              class="cta-link font-montserrat text-[11px] tracking-[0.22em] uppercase bg-navy text-cream px-9 py-4 hover:bg-gold transition-colors duration-300 font-light">
             Demander une animation
@@ -307,12 +341,6 @@
             Voir le catalogue
           </a>
         </div>
-      </div>
-
-      <div class="gallery-item aspect-[3/4] max-w-sm w-full mx-auto bg-sky/20 hidden md:block">
-        <img src="photos/animation/piscine-a-balles-structure-jeux.jpg"
-             alt="Piscine à balles blanche, structure de jeux et panneau des règles, installés par la Zazou Team"
-             class="w-full h-full object-cover" loading="lazy" />
       </div>
 
     </div>
@@ -326,7 +354,7 @@
     <div class="max-w-6xl mx-auto">
 
       <div class="text-center mb-14">
-        <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-4">
+        <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.32em] uppercase text-gold-deep font-normal mb-4">
           Portfolio
         </p>
         <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy">Nos réalisations</h2>
@@ -387,6 +415,97 @@
 
 
   <!-- ═══════════════════════════════════════════════════════════
+       NOTRE ACCOMPAGNEMENT (5 étapes, texte de Sophie condensé)
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="accompagnement" class="py-24 md:py-36 px-6 md:px-12 bg-[#F5F0EA]">
+    <div class="max-w-3xl mx-auto">
+
+      <div class="text-center mb-16 md:mb-20">
+        <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.32em] uppercase text-gold-deep font-normal mb-5">
+          Notre accompagnement en 5 étapes
+        </p>
+        <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy leading-snug mb-4">
+          L'expérience Zazou
+        </h2>
+        <p class="font-cormorant text-xl md:text-2xl italic font-normal text-gold-deep">
+          Bien plus qu'une prestation, un accompagnement pensé pour vous.
+        </p>
+        <span class="gold-line"></span>
+        <p class="font-montserrat text-[13px] md:text-[16px] leading-[2] text-navy/75 font-light max-w-xl mx-auto">
+          De la première idée aux derniers souvenirs, découvrez les 5 étapes qui donnent vie à votre événement.
+        </p>
+      </div>
+
+      <ol class="list-none">
+        <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[5.5rem_1fr]">
+          <p class="font-cormorant text-4xl md:text-5xl font-light text-gold leading-none pt-1">01</p>
+          <div class="border-l border-gold/40 pl-6 md:pl-10 pb-12 md:pb-14">
+            <h3 class="font-cormorant text-3xl italic font-light text-navy leading-tight">La rencontre</h3>
+            <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.24em] uppercase text-gold-deep font-normal mt-2 mb-4">Faisons connaissance</p>
+            <p class="font-cormorant text-xl italic font-light text-navy/85 mb-3">Chaque beau projet commence par une rencontre.</p>
+            <p class="font-montserrat text-[13px] md:text-[16px] leading-[1.95] text-navy/75 font-light">
+              Tout commence par le formulaire de contact, où vous nous partagez vos envies et vos inspirations. Nous convenons ensuite d'un appel découverte pour échanger sur vos attentes, votre univers et votre budget prévisionnel.
+            </p>
+          </div>
+        </li>
+        <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[5.5rem_1fr]">
+          <p class="font-cormorant text-4xl md:text-5xl font-light text-gold leading-none pt-1">02</p>
+          <div class="border-l border-gold/40 pl-6 md:pl-10 pb-12 md:pb-14">
+            <h3 class="font-cormorant text-3xl italic font-light text-navy leading-tight">La conception</h3>
+            <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.24em] uppercase text-gold-deep font-normal mt-2 mb-4">Vos idées prennent forme</p>
+            <p class="font-cormorant text-xl italic font-light text-navy/85 mb-3">De vos inspirations naît un projet qui vous ressemble.</p>
+            <p class="font-montserrat text-[13px] md:text-[16px] leading-[1.95] text-navy/75 font-light">
+              Nous élaborons une proposition personnalisée, accompagnée d'un devis détaillé et d'un moodboard pour vous projeter dans l'univers imaginé. Décoration, scénographie, ateliers créatifs ou animations&nbsp;: tout est pensé selon vos envies, votre thème et votre budget.
+            </p>
+          </div>
+        </li>
+        <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[5.5rem_1fr]">
+          <p class="font-cormorant text-4xl md:text-5xl font-light text-gold leading-none pt-1">03</p>
+          <div class="border-l border-gold/40 pl-6 md:pl-10 pb-12 md:pb-14">
+            <h3 class="font-cormorant text-3xl italic font-light text-navy leading-tight">La collaboration</h3>
+            <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.24em] uppercase text-gold-deep font-normal mt-2 mb-4">Construisons ensemble</p>
+            <p class="font-cormorant text-xl italic font-light text-navy/85 mb-3">Parce que votre événement doit être à votre image, nous le créons avec vous.</p>
+            <p class="font-montserrat text-[13px] md:text-[16px] leading-[1.95] text-navy/75 font-light">
+              Nous affinons les idées ensemble au fil de vos retours, avec une maquette ou des visuels si besoin. Après validation du devis et versement de l'acompte, votre date est officiellement réservée.
+            </p>
+          </div>
+        </li>
+        <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[5.5rem_1fr]">
+          <p class="font-cormorant text-4xl md:text-5xl font-light text-gold leading-none pt-1">04</p>
+          <div class="border-l border-gold/40 pl-6 md:pl-10 pb-12 md:pb-14">
+            <h3 class="font-cormorant text-3xl italic font-light text-navy leading-tight">Le grand jour</h3>
+            <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.24em] uppercase text-gold-deep font-normal mt-2 mb-4">Place à la magie !</p>
+            <p class="font-cormorant text-xl italic font-light text-navy/85 mb-3">Vous profitez de l'instant, nous prenons soin de chaque détail.</p>
+            <p class="font-montserrat text-[13px] md:text-[16px] leading-[1.95] text-navy/75 font-light">
+              Le jour J, notre équipe installe les décors, met en scène les espaces et prépare ateliers et animations pour accueillir vos invités. Vous profitez pleinement de votre événement, nous nous occupons du reste.
+            </p>
+          </div>
+        </li>
+        <li class="grid grid-cols-[3rem_1fr] md:grid-cols-[5.5rem_1fr]">
+          <p class="font-cormorant text-4xl md:text-5xl font-light text-gold leading-none pt-1">05</p>
+          <div class="border-l border-gold/40 pl-6 md:pl-10">
+            <h3 class="font-cormorant text-3xl italic font-light text-navy leading-tight">Et après ?</h3>
+            <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.24em] uppercase text-gold-deep font-normal mt-2 mb-4">Les souvenirs restent</p>
+            <p class="font-cormorant text-xl italic font-light text-navy/85 mb-3">Notre accompagnement ne s'arrête pas au dernier instant.</p>
+            <p class="font-montserrat text-[13px] md:text-[16px] leading-[1.95] text-navy/75 font-light">
+              Nous assurons le démontage, le nettoyage et le rangement avec le même soin que l'installation, puis nous recueillons vos impressions. Vous faites désormais partie de l'histoire de L'atelier de zazou.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="text-center mt-16">
+        <a href="#contact"
+           class="cta-link font-montserrat text-[11px] tracking-[0.22em] uppercase bg-navy text-cream px-10 py-4 hover:bg-gold transition-colors duration-300 font-light">
+          Commencer votre projet
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
        AVIS GOOGLE
        Avis repris manuellement depuis la fiche Google Business
        "L'atelier de Zazou" (solution provisoire, en attendant le
@@ -398,7 +517,7 @@
   ═══════════════════════════════════════════════════════════ -->
   <section id="avis-google" class="py-20 md:py-28 px-6 md:px-12 bg-navy text-cream text-center">
     <div class="max-w-5xl mx-auto">
-      <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-4">
+      <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.32em] uppercase text-gold font-normal mb-4">
         Avis Google
       </p>
       <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-cream mb-5">
@@ -492,14 +611,14 @@
     <div class="max-w-xl mx-auto">
 
       <div class="text-center mb-14">
-        <p class="font-montserrat text-[9px] tracking-[0.38em] uppercase text-gold font-light mb-4">
+        <p class="font-montserrat text-[11px] md:text-[12px] tracking-[0.32em] uppercase text-gold-deep font-normal mb-4">
           Parlons de votre projet
         </p>
         <h2 class="font-cormorant text-4xl md:text-5xl font-light italic text-navy">
           Prenons contact.
         </h2>
         <span class="gold-line"></span>
-        <p class="font-montserrat text-[12px] md:text-[13px] leading-[2] text-navy/70 font-light">
+        <p class="font-montserrat text-[13px] md:text-[16px] leading-[2] text-navy/70 font-light">
           Dites-nous tout : votre événement, vos envies, votre budget.<br class="hidden sm:block" />
           Nous vous répondons sous 24h.
         </p>
@@ -517,33 +636,33 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-9">
           <div>
-            <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Nom complet</label>
+            <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Nom complet</label>
             <input type="text" name="nom" placeholder="Votre nom" required class="input-line" />
           </div>
           <div>
-            <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Téléphone</label>
+            <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Téléphone</label>
             <input type="tel" name="telephone" placeholder="06 00 00 00 00" required class="input-line" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-9">
           <div>
-            <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Adresse e-mail</label>
+            <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Adresse e-mail</label>
             <input type="email" name="email" placeholder="votre@email.com" required class="input-line" />
           </div>
           <div>
-            <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Date de l'événement</label>
+            <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Date de l'événement</label>
             <input type="date" name="date" required class="input-line" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-9">
           <div>
-            <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Lieu / Ville</label>
+            <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Lieu / Ville</label>
             <input type="text" name="lieu" placeholder="Paris, Lyon, salle…" class="input-line" />
           </div>
           <div>
-            <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Type d'événement</label>
+            <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Type d'événement</label>
             <div class="select-wrap">
               <select id="select-type-offre" name="type_evenement" class="input-line cursor-pointer">
                 <option value="" disabled selected>Sélectionnez…</option>
@@ -553,7 +672,7 @@
                 <option>Baptême</option>
                 <option>Événement d'entreprise</option>
                 <option>EVJF / EVG</option>
-                <option>Animation (piscine à balles, jeux)</option>
+                <option>Animation (ateliers, gourmandises…)</option>
                 <option value="Autre">Autre</option>
               </select>
             </div>
@@ -561,27 +680,27 @@
         </div>
 
         <div id="autre-detail-offre" class="hidden">
-          <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Précisez votre événement</label>
+          <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Précisez votre événement</label>
           <input type="text" name="type_autre" placeholder="Décrivez votre événement…" class="input-line" />
         </div>
 
         <div>
-          <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Budget (hors frais d'agence)</label>
+          <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Budget (hors frais d'agence)</label>
           <div class="select-wrap">
             <select name="budget" required class="input-line cursor-pointer">
               <option value="" disabled selected>Sélectionnez une tranche…</option>
+              <option>Moins de 700 € (Pros uniquement)</option>
               <option>700 – 1 000 €</option>
               <option>1 000 – 1 500 €</option>
               <option>1 500 – 2 000 €</option>
               <option>2 000 – 3 000 €</option>
               <option>Plus de 3 000 €</option>
-              <option>Moins de 700 € (Pros uniquement)</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="font-montserrat text-[8px] tracking-[0.32em] uppercase text-gold font-light block mb-3">Votre message</label>
+          <label class="font-montserrat text-[11px] tracking-[0.2em] uppercase text-navy font-normal block mb-2">Votre message</label>
           <textarea name="message" placeholder="Décrivez votre événement, vos envies, le nombre de personnes…"
                     rows="4" class="input-line resize-none"></textarea>
         </div>
@@ -616,18 +735,20 @@
     <div class="max-w-4xl mx-auto">
 
       <p class="font-cormorant text-3xl italic font-light text-cream mb-1">L'atelier de zazou</p>
-      <p class="font-montserrat text-[8px] tracking-[0.3em] uppercase text-gold font-light mb-10">
+      <p class="font-montserrat text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-gold font-light mb-10">
         Créateurs d'émotions pour petits et grands
       </p>
 
       <div class="flex flex-wrap justify-center gap-6 md:gap-10 mb-10">
-        <a href="#accueil" class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-cream/40 hover:text-gold transition-colors font-light">Accueil</a>
+        <a href="#accueil" class="font-montserrat text-[11px] md:text-[12px] tracking-[0.2em] uppercase text-cream/80 hover:text-gold transition-colors font-light">Accueil</a>
         <span class="text-gold/20">·</span>
-        <a href="#galerie" class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-cream/40 hover:text-gold transition-colors font-light">Galerie</a>
+        <a href="#galerie" class="font-montserrat text-[11px] md:text-[12px] tracking-[0.2em] uppercase text-cream/80 hover:text-gold transition-colors font-light">Galerie</a>
         <span class="text-gold/20">·</span>
-        <a href="#animation" class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-cream/40 hover:text-gold transition-colors font-light">Animation</a>
+        <a href="#animation" class="font-montserrat text-[11px] md:text-[12px] tracking-[0.2em] uppercase text-cream/80 hover:text-gold transition-colors font-light">Animation</a>
         <span class="text-gold/20">·</span>
-        <a href="#contact" class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-cream/40 hover:text-gold transition-colors font-light">Contact</a>
+        <a href="#accompagnement" class="font-montserrat text-[11px] md:text-[12px] tracking-[0.2em] uppercase text-cream/80 hover:text-gold transition-colors font-light">Accompagnement</a>
+        <span class="text-gold/20">·</span>
+        <a href="#contact" class="font-montserrat text-[11px] md:text-[12px] tracking-[0.2em] uppercase text-cream/80 hover:text-gold transition-colors font-light">Contact</a>
       </div>
 
       <!-- Instagram mis en avant -->
@@ -645,19 +766,19 @@
 
       <div class="flex flex-wrap justify-center gap-6 mb-8">
         <a href="mailto:Latelierdezazou@gmail.com"
-           class="font-montserrat text-[9px] tracking-[0.22em] uppercase text-sky/60 hover:text-sky transition-colors font-light">
+           class="font-montserrat text-[11px] md:text-[12px] tracking-[0.18em] text-sky hover:text-cream transition-colors font-light">
           Latelierdezazou@gmail.com
         </a>
         <span class="text-gold/20">·</span>
         <a href="tel:0622888520"
-           class="font-montserrat text-[9px] tracking-[0.18em] text-sky/60 hover:text-sky transition-colors font-light">
+           class="font-montserrat text-[11px] md:text-[12px] tracking-[0.18em] text-sky hover:text-cream transition-colors font-light">
           06 22 88 85 20
         </a>
       </div>
 
       <span class="block w-14 h-px bg-gold/15 mx-auto mb-8"></span>
-      <p class="font-montserrat text-[8px] text-cream/20 font-light">
-        © 2025 L'atelier de zazou · Tous droits réservés
+      <p class="font-montserrat text-[10px] text-cream/50 font-light">
+        © <span id="annee">2026</span> L'atelier de zazou · Tous droits réservés
       </p>
 
     </div>
@@ -665,7 +786,7 @@
 
 
   <!-- ── JS principal (Formspree + interactions) ── -->
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=2026-12-04c" defer></script>
 
 </body>
 </html>
